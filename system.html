@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinkedIn Kit · Design System</title>
+<link rel="stylesheet" href="css/fonts.css">
+<style>
+* { box-sizing: border-box; }
+  body { margin: 0; background: #e7e4e0; font-family: 'Archivo', sans-serif; }
+  a { color: #6d1420; text-decoration: none; }
+  a:hover { color: #8a1e2c; }
+  select.cw { font-family: 'Archivo', sans-serif; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; color: #1c1a19; background: #fff; border: 1px solid rgba(28,26,25,0.25); padding: 7px 12px; cursor: pointer; outline: none; }
+  select.cw:hover { border-color: #6d1420; }
+  select.cw.mini { font-size: 10px; padding: 4px 6px; letter-spacing: 0.04em; }
+</style>
+</head>
+<body>
+<div style="padding: 80px 72px 140px;">
+
+  <!-- header -->
+  <div style="max-width: 900px; margin: 0 0 60px;">
+    <div style="display: flex; align-items: center; gap: 13px; margin-bottom: 18px;">
+      <div style="font-size: 13px; letter-spacing: 0.28em; text-transform: uppercase; color: #6d1420; font-weight: 600;">Dragan Andrić · Post System</div>
+      <div style="width: 60px; height: 2px; background: #6d1420;"></div>
+      <div style="width: 8px; height: 8px; border-radius: 50%; background: #c1913a;"></div>
+    </div>
+    <h1 style="font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 52px; line-height: 1.06; letter-spacing: -0.015em; color: #1c1a19; margin: 0 0 16px;">Every post type, adjustable color-ways</h1>
+    <p style="font-size: 15px; line-height: 1.65; color: #55504c; margin: 0; max-width: 680px;">All templates on one page. Use the dropdown on each to switch its color-way — Blush, Blush&nbsp;2, Rose, Sand, Burgundy. The carousel has a dropdown per slide so you can mix palettes across the deck. Every headline is editable inline.</p>
+  </div>
+
+  <!-- ============ CAROUSEL ============ -->
+  <div style="border-top: 2px solid #1c1a19; padding-top: 16px; margin-bottom: 64px;">
+    <div style="display: flex; align-items: baseline; gap: 14px; margin-bottom: 22px; flex-wrap: wrap;">
+      <div style="font-family: 'Bodoni Moda', serif; font-size: 30px; color: #1c1a19;">01 · Carousel</div>
+      <div style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #8a7f79;">5 slides · mix palettes per slide</div>
+    </div>
+    <div style="display: flex; gap: 22px; overflow-x: auto; padding-bottom: 14px;">
+
+      <!-- slide 1 -->
+      <div style="flex: 0 0 auto;">
+        <select class="cw mini" data-target="car-1" style="margin-bottom: 10px; width: 291px;"><option>Blush</option><option>Blush2</option><option>Rose</option><option>Sand</option><option>Burgundy</option></select>
+        <div style="width: 291px; height: 291px; overflow: hidden; border: 1px solid rgba(109,20,32,0.18); box-shadow: 0 12px 34px rgba(60,20,25,0.12);">
+          <div id="car-1" style="width: 1080px; height: 1080px; transform: scale(0.2694); transform-origin: top left; position: relative; overflow: hidden; background: var(--bg,#f6e6e0); font-family: 'Bodoni Moda', serif; --bg:#f6e6e0;--ghost:#ecd2ca;--ink:#1c1a19;--accent:#6d1420;--gold:#c1913a;--sub:#6d1420;--emph:#6d1420;">
+            <div style="position: absolute; right: 40px; top: -140px; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 840px; line-height: 0.72; color: var(--ghost); user-select: none;">01</div>
+            <div style="position: absolute; left: 90px; top: 90px;">
+              <div style="font-family: 'Archivo', sans-serif; font-size: 24px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); font-weight: 600;">Field Note</div>
+              <div style="display: flex; align-items: center; gap: 13px; margin-top: 18px;"><div style="width: 92px; height: 3px; background: var(--accent);"></div><div style="width: 9px; height: 9px; border-radius: 50%; background: var(--gold);"></div></div>
+            </div>
+            <div style="position: absolute; left: 90px; bottom: 150px; right: 90px;">
+              <div style="font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 118px; line-height: 1.0; letter-spacing: -0.015em; color: var(--ink);">The hardest part of introducing AI</div>
+            </div>
+            <div style="position: absolute; left: 90px; bottom: 90px; width: 40px; height: 40px; border-left: 3px solid var(--accent); border-bottom: 3px solid var(--accent);"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- slide 2 -->
+      <div style="flex: 0 0 auto;">
+        <select class="cw mini" data-target="car-2" style="margin-bottom: 10px; width: 291px;"><option>Blush</option><option>Blush2</option><option selected="">Rose</option><option>Sand</option><option>Burgundy</option></select>
+        <div style="width: 291px; height: 291px; overflow: hidden; border: 1px solid rgba(109,20,32,0.18); box-shadow: 0 12px 34px rgba(60,20,25,0.12);">
+          <div id="car-2" style="width: 1080px; height: 1080px; transform: scale(0.2694); transform-origin: top left; position: relative; overflow: hidden; background: var(--bg,#f4dcd5); font-family: 'Bodoni Moda', serif; --bg:#f4dcd5;--ghost:#e9c6bd;--ink:#26161a;--accent:#7a1f2b;--gold:#bf8f43;--sub:#7a1f2b;--emph:#7a1f2b;">
+            <div style="position: absolute; right: 30px; top: -180px; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 840px; line-height: 0.72; color: var(--ghost); user-select: none;">02</div>
+            <div style="position: absolute; left: 90px; top: 430px; right: 90px;">
+              <div style="font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 132px; line-height: 1.0; letter-spacing: -0.015em; color: var(--ink);">wasn't<br>the technology<span style="color: var(--accent);">.</span></div>
+              <div style="width: 118px; height: 3px; background: var(--accent); margin-top: 44px;"></div>
+              <div style="font-family: 'Bodoni Moda', serif; font-style: italic; font-weight: 500; font-size: 48px; line-height: 1.3; color: var(--sub); margin-top: 40px; max-width: 720px;">It was what people were afraid to admit.</div>
+            </div>
+            <div style="position: absolute; right: 90px; bottom: 90px; width: 40px; height: 40px; border-right: 3px solid var(--accent); border-bottom: 3px solid var(--accent);"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- slide 3 -->
+      <div style="flex: 0 0 auto;">
+        <select class="cw mini" data-target="car-3" style="margin-bottom: 10px; width: 291px;"><option>Blush</option><option>Blush2</option><option>Rose</option><option>Sand</option><option selected="">Burgundy</option></select>
+        <div style="width: 291px; height: 291px; overflow: hidden; border: 1px solid rgba(109,20,32,0.18); box-shadow: 0 12px 34px rgba(60,20,25,0.12);">
+          <div id="car-3" style="width: 1080px; height: 1080px; transform: scale(0.2694); transform-origin: top left; position: relative; overflow: hidden; background: var(--bg,#5c1626); font-family: 'Bodoni Moda', serif; --bg:#5c1626;--ghost:#6e2131;--ink:#f1e6d6;--accent:#c9a267;--gold:#c9a267;--sub:#d8b9a8;--emph:#c9a267;">
+            <div style="position: absolute; right: 50px; top: -150px; font-family: 'Bodoni Moda', serif; font-style: italic; font-weight: 500; font-size: 840px; line-height: 0.72; color: var(--ghost); user-select: none;">03</div>
+            <div style="position: absolute; left: 90px; top: 420px; right: 90px;">
+              <div style="width: 92px; height: 3px; background: var(--accent);"></div>
+              <div style="font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 98px; line-height: 1.06; letter-spacing: -0.01em; color: var(--ink); margin-top: 30px;">You cannot shame<br>fear out of a team.</div>
+              <div style="width: 92px; height: 3px; background: var(--accent); margin-top: 44px;"></div>
+              <div style="font-family: 'Bodoni Moda', serif; font-weight: 700; font-size: 98px; line-height: 1.0; letter-spacing: -0.01em; color: var(--emph); margin-top: 40px;">You have to name it.</div>
+            </div>
+            <div style="position: absolute; right: 90px; bottom: 90px; width: 40px; height: 40px; border-right: 3px solid var(--accent); border-bottom: 3px solid var(--accent);"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- slide 4 -->
+      <div style="flex: 0 0 auto;">
+        <select class="cw mini" data-target="car-4" style="margin-bottom: 10px; width: 291px;"><option>Blush</option><option>Blush2</option><option selected="">Rose</option><option>Sand</option><option>Burgundy</option></select>
+        <div style="width: 291px; height: 291px; overflow: hidden; border: 1px solid rgba(109,20,32,0.18); box-shadow: 0 12px 34px rgba(60,20,25,0.12);">
+          <div id="car-4" style="width: 1080px; height: 1080px; transform: scale(0.2694); transform-origin: top left; position: relative; overflow: hidden; background: var(--bg,#f4dcd5); font-family: 'Bodoni Moda', serif; --bg:#f4dcd5;--ghost:#e9c6bd;--ink:#26161a;--accent:#7a1f2b;--gold:#bf8f43;--sub:#7a1f2b;--emph:#7a1f2b;">
+            <div style="position: absolute; left: -70px; top: 200px; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 840px; line-height: 0.72; color: var(--ghost); user-select: none;">04</div>
+            <div style="position: absolute; left: 150px; top: 322px; right: 90px;">
+              <div style="font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 92px; line-height: 1.1; color: var(--ink); text-decoration: line-through; text-decoration-color: var(--emph);">AI replaces people.</div>
+              <div style="width: 54px; height: 3px; background: var(--emph); margin: 40px 0;"></div>
+              <div style="font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 92px; line-height: 1.1; color: var(--emph);">AI removes repetition.</div>
+              <div style="width: 54px; height: 3px; background: var(--gold); margin: 40px 0;"></div>
+              <div style="font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 92px; line-height: 1.1; color: var(--gold);">People create value.</div>
+            </div>
+            <div style="position: absolute; left: 90px; bottom: 90px; width: 40px; height: 40px; border-left: 3px solid var(--accent); border-bottom: 3px solid var(--accent);"></div>
+            <div style="position: absolute; right: 90px; top: 90px; width: 40px; height: 40px; border-right: 3px solid var(--accent); border-top: 3px solid var(--accent);"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- slide 5 -->
+      <div style="flex: 0 0 auto;">
+        <select class="cw mini" data-target="car-5" style="margin-bottom: 10px; width: 291px;"><option selected="">Blush</option><option>Blush2</option><option>Rose</option><option>Sand</option><option>Burgundy</option></select>
+        <div style="width: 291px; height: 291px; overflow: hidden; border: 1px solid rgba(109,20,32,0.18); box-shadow: 0 12px 34px rgba(60,20,25,0.12);">
+          <div id="car-5" style="width: 1080px; height: 1080px; transform: scale(0.2694); transform-origin: top left; position: relative; overflow: hidden; background: var(--bg,#f6e6e0); font-family: 'Bodoni Moda', serif; --bg:#f6e6e0;--ghost:#ecd2ca;--ink:#1c1a19;--accent:#6d1420;--gold:#c1913a;--sub:#6d1420;--emph:#6d1420;">
+            <div style="position: absolute; left: -50px; top: 260px; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 840px; line-height: 0.72; color: var(--ghost); user-select: none;">05</div>
+            <div style="position: absolute; left: 150px; top: 360px; right: 90px;">
+              <div style="width: 92px; height: 3px; background: var(--accent);"></div>
+              <div style="font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 96px; line-height: 1.04; letter-spacing: -0.01em; color: var(--ink); margin-top: 30px;">AI adoption<br>is a trust problem.</div>
+              <div style="width: 92px; height: 3px; background: var(--accent); margin-top: 42px;"></div>
+              <div style="font-family: 'Bodoni Moda', serif; font-style: italic; font-weight: 500; font-size: 48px; line-height: 1.3; color: var(--sub); margin-top: 40px; max-width: 680px;">What fear is your team not saying out loud?</div>
+            </div>
+            <div style="position: absolute; right: 90px; bottom: 90px; width: 150px; height: 150px;">
+              <div style="position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--accent); box-shadow: inset 0 0 0 7px var(--bg), inset 0 0 0 9px var(--accent); display: flex; align-items: center; justify-content: center; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 52px; color: var(--accent); background: var(--bg);">DA</div>
+              <div style="position: absolute; left: -4px; top: 96px; width: 11px; height: 11px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px var(--bg);"></div>
+            </div>
+            <div style="position: absolute; left: 90px; top: 90px; width: 40px; height: 40px; border-left: 3px solid var(--accent); border-top: 3px solid var(--accent);"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============ SQUARE POSTS ============ -->
+  <div style="display: grid; grid-template-columns: repeat(2, 540px); gap: 64px 64px;">
+
+    <!-- TEXT POST -->
+    <div>
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; border-top: 2px solid #1c1a19; padding-top: 14px;">
+        <div style="font-family: 'Bodoni Moda', serif; font-size: 26px; color: #1c1a19;">02 · Text Post</div>
+        <select class="cw" data-target="post-text"><option>Blush</option><option>Blush2</option><option>Rose</option><option>Sand</option><option>Burgundy</option></select>
+      </div>
+      <div style="width: 540px; height: 540px; overflow: hidden; border: 1px solid rgba(109,20,32,0.18); box-shadow: 0 16px 44px rgba(60,20,25,0.13);">
+        <div id="post-text" style="width: 1080px; height: 1080px; transform: scale(0.5); transform-origin: top left; position: relative; overflow: hidden; background: var(--bg,#f6e6e0); font-family: 'Bodoni Moda', serif; --bg:#f6e6e0;--ghost:#ecd2ca;--ink:#1c1a19;--accent:#6d1420;--gold:#c1913a;--sub:#6d1420;--emph:#6d1420;">
+          <div style="position: absolute; right: -150px; top: -150px; width: 420px; height: 420px; border-radius: 50%; border: 1.5px solid var(--ghost);"></div>
+          <div style="position: absolute; right: -90px; top: -90px; width: 280px; height: 280px; border-radius: 50%; border: 1.5px solid var(--ghost);"></div>
+          <div style="position: absolute; right: 74px; top: 96px; width: 11px; height: 11px; border-radius: 50%; background: var(--gold);"></div>
+          <div style="position: absolute; left: 96px; top: 96px;">
+            <div style="font-family: 'Archivo', sans-serif; font-size: 24px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); font-weight: 600;">Field Note</div>
+            <div style="display: flex; align-items: center; gap: 13px; margin-top: 18px;"><div style="width: 92px; height: 3px; background: var(--accent);"></div><div style="width: 9px; height: 9px; border-radius: 50%; background: var(--gold);"></div></div>
+          </div>
+          <div style="position: absolute; left: 96px; right: 96px; top: 50%; transform: translateY(-54%);">
+            <div style="font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 96px; line-height: 1.06; letter-spacing: -0.015em; color: var(--ink);">You cannot manage what your team won't say out loud<span style="color: var(--accent);">.</span></div>
+            <div style="width: 92px; height: 3px; background: var(--accent); margin-top: 44px;"></div>
+            <div style="font-family: 'Bodoni Moda', serif; font-style: italic; font-weight: 500; font-size: 46px; line-height: 1.3; color: var(--sub); margin-top: 40px; max-width: 780px;">A field note on trust, AI, and the fear no one names.</div>
+          </div>
+          <div style="position: absolute; left: 96px; bottom: 90px; display: flex; align-items: center; gap: 18px;">
+            <div style="position: relative; width: 74px; height: 74px;">
+              <div style="position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--accent); box-shadow: inset 0 0 0 4px var(--bg), inset 0 0 0 5.5px var(--accent); display: flex; align-items: center; justify-content: center; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 26px; color: var(--accent); background: var(--bg);">DA</div>
+              <div style="position: absolute; left: -3px; top: 46px; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px var(--bg);"></div>
+            </div>
+            <div>
+              <div style="font-family: 'Bodoni Moda', serif; font-size: 26px; color: var(--ink);">Dragan Andrić</div>
+              <div style="font-family: 'Archivo', sans-serif; font-size: 15px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sub); margin-top: 4px;">Leadership · People · AI</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHOTO ANNOUNCEMENT -->
+    <div>
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; border-top: 2px solid #1c1a19; padding-top: 14px;">
+        <div style="font-family: 'Bodoni Moda', serif; font-size: 26px; color: #1c1a19;">03 · Photo Announcement</div>
+        <select class="cw" data-target="post-photo"><option>Blush</option><option>Blush2</option><option>Rose</option><option selected="">Sand</option><option>Burgundy</option></select>
+      </div>
+      <div style="width: 540px; height: 540px; overflow: hidden; border: 1px solid rgba(109,20,32,0.18); box-shadow: 0 16px 44px rgba(60,20,25,0.13);">
+        <div id="post-photo" style="width: 1080px; height: 1080px; transform: scale(0.5); transform-origin: top left; position: relative; overflow: hidden; background: var(--bg,#f1e6d6); font-family: 'Bodoni Moda', serif; --bg:#f1e6d6;--ghost:#e6d5bf;--ink:#27211d;--accent:#6d1420;--gold:#b98a4f;--sub:#8a5a48;--emph:#6d1420;">
+          <div style="position: absolute; left: 64px; right: 64px; top: 64px; height: 600px;">
+            <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(135deg,rgba(109,20,32,.06) 0 2px,transparent 2px 22px);font-family:'Archivo',sans-serif;font-size:26px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);">Drop your photo</div>
+            <div style="position: absolute; inset: 0; border: 1px solid var(--accent); pointer-events: none;"></div>
+            <div style="position: absolute; left: -12px; top: -12px; width: 34px; height: 34px; border-left: 3px solid var(--accent); border-top: 3px solid var(--accent); pointer-events: none;"></div>
+            <div style="position: absolute; right: -12px; bottom: -12px; width: 34px; height: 34px; border-right: 3px solid var(--accent); border-bottom: 3px solid var(--accent); pointer-events: none;"></div>
+          </div>
+          <div style="position: absolute; left: 64px; right: 64px; top: 720px;">
+            <div style="display: flex; align-items: center; gap: 13px; margin-bottom: 26px;">
+              <div style="font-family: 'Archivo', sans-serif; font-size: 22px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); font-weight: 600;">Announcement</div>
+              <div style="flex: 1; height: 2px; background: var(--accent); opacity: 0.35;"></div>
+              <div style="width: 9px; height: 9px; border-radius: 50%; background: var(--gold);"></div>
+            </div>
+            <div style="font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 72px; line-height: 1.04; letter-spacing: -0.015em; color: var(--ink);">Speaking on leadership &amp; AI at the Future of Work Summit.</div>
+            <div style="font-family: 'Archivo', sans-serif; font-size: 22px; letter-spacing: 0.1em; color: var(--sub); margin-top: 28px;">London · November 2026</div>
+          </div>
+          <div style="position: absolute; right: 64px; bottom: 54px; width: 74px; height: 74px;">
+            <div style="position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--accent); box-shadow: inset 0 0 0 4px var(--bg), inset 0 0 0 5.5px var(--accent); display: flex; align-items: center; justify-content: center; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 26px; color: var(--accent); background: var(--bg);">DA</div>
+            <div style="position: absolute; left: -3px; top: 46px; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px var(--bg);"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUOTE CARD -->
+    <div>
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; border-top: 2px solid #1c1a19; padding-top: 14px;">
+        <div style="font-family: 'Bodoni Moda', serif; font-size: 26px; color: #1c1a19;">04 · Quote Card</div>
+        <select class="cw" data-target="post-quote"><option>Blush</option><option>Blush2</option><option selected="">Rose</option><option>Sand</option><option>Burgundy</option></select>
+      </div>
+      <div style="width: 540px; height: 540px; overflow: hidden; border: 1px solid rgba(109,20,32,0.18); box-shadow: 0 16px 44px rgba(60,20,25,0.13);">
+        <div id="post-quote" style="width: 1080px; height: 1080px; transform: scale(0.5); transform-origin: top left; position: relative; overflow: hidden; background: var(--bg,#f4dcd5); font-family: 'Bodoni Moda', serif; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 120px; --bg:#f4dcd5;--ghost:#e9c6bd;--ink:#26161a;--accent:#7a1f2b;--gold:#bf8f43;--sub:#7a1f2b;--emph:#7a1f2b;">
+          <div style="position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 720px; height: 720px; border-radius: 50%; border: 1.5px solid var(--ghost);"></div>
+          <div style="position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 940px; height: 940px; border-radius: 50%; border: 1.5px solid var(--ghost);"></div>
+          <div style="position: absolute; left: calc(50% + 358px); top: 50%; width: 12px; height: 12px; border-radius: 50%; background: var(--gold); transform: translate(-50%,-50%);"></div>
+          <div style="font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 220px; line-height: 0.5; color: var(--gold); height: 96px;">“</div>
+          <div style="position: relative; text-align: center; font-family: 'Bodoni Moda', serif; font-weight: 500; font-style: italic; font-size: 76px; line-height: 1.18; letter-spacing: -0.01em; color: var(--ink); margin-top: 30px;">Trust isn't a soft skill. It's the operating system every team runs on<span style="color: var(--accent);">.</span></div>
+          <div style="position: relative; width: 92px; height: 3px; background: var(--accent); margin-top: 56px;"></div>
+          <div style="position: relative; display: flex; align-items: center; gap: 16px; margin-top: 40px;">
+            <div style="position: relative; width: 62px; height: 62px;">
+              <div style="position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--accent); box-shadow: inset 0 0 0 3.5px var(--bg), inset 0 0 0 5px var(--accent); display: flex; align-items: center; justify-content: center; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 22px; color: var(--accent); background: var(--bg);">DA</div>
+              <div style="position: absolute; left: -3px; top: 38px; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px var(--bg);"></div>
+            </div>
+            <div style="text-align: left;">
+              <div style="font-family: 'Bodoni Moda', serif; font-size: 28px; color: var(--ink);">Dragan Andrić</div>
+              <div style="font-family: 'Archivo', sans-serif; font-size: 15px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sub); margin-top: 5px;">Leadership · People · AI</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MILESTONE / HIRING -->
+    <div>
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; border-top: 2px solid #1c1a19; padding-top: 14px;">
+        <div style="font-family: 'Bodoni Moda', serif; font-size: 26px; color: #1c1a19;">05 · Milestone / Hiring</div>
+        <div style="display: flex; gap: 8px;">
+          <select class="cw" data-mh="variant"><option>Hiring</option><option>Milestone</option></select>
+          <select class="cw" data-target="post-mh"><option>Blush</option><option>Blush2</option><option>Rose</option><option>Sand</option><option selected="">Burgundy</option></select>
+        </div>
+      </div>
+      <div style="width: 540px; height: 540px; overflow: hidden; border: 1px solid rgba(109,20,32,0.18); box-shadow: 0 16px 44px rgba(60,20,25,0.13);">
+        <div id="post-mh" style="width: 1080px; height: 1080px; transform: scale(0.5); transform-origin: top left; position: relative; overflow: hidden; background: var(--bg,#5c1626); font-family: 'Bodoni Moda', serif; --bg:#5c1626;--ghost:#6e2131;--ink:#f1e6d6;--accent:#c9a267;--gold:#c9a267;--sub:#d8b9a8;--emph:#c9a267;">
+          <div style="position: absolute; right: -160px; top: -160px; width: 460px; height: 460px; border-radius: 50%; border: 1.5px solid var(--ghost);"></div>
+          <div style="position: absolute; right: -100px; top: -100px; width: 300px; height: 300px; border-radius: 50%; border: 1.5px solid var(--ghost);"></div>
+          <div style="position: absolute; right: 96px; top: 118px; width: 11px; height: 11px; border-radius: 50%; background: var(--gold);"></div>
+          <div style="position: absolute; left: 96px; top: 96px;">
+            <div style="font-family: 'Archivo', sans-serif; font-size: 24px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); font-weight: 600;">We're hiring</div>
+            <div style="display: flex; align-items: center; gap: 13px; margin-top: 18px;"><div style="width: 92px; height: 3px; background: var(--accent);"></div><div style="width: 9px; height: 9px; border-radius: 50%; background: var(--gold);"></div></div>
+          </div>
+          <div style="position: absolute; left: 96px; right: 96px; top: 250px;">
+            <div style="font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 100px; line-height: 1.02; letter-spacing: -0.015em; color: var(--ink);">Head of AI Enablement</div>
+            <div style="font-family: 'Bodoni Moda', serif; font-style: italic; font-weight: 500; font-size: 44px; line-height: 1.3; color: var(--sub); margin-top: 34px; max-width: 800px;">Help leaders turn AI anxiety into advantage.</div>
+          </div>
+          <div data-block="hiring" style="position: absolute; left: 96px; right: 96px; bottom: 150px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px;">
+            <div><div style="height: 3px; background: var(--accent); margin-bottom: 22px;"></div><div style="font-family: 'Archivo', sans-serif; font-size: 15px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sub); margin-bottom: 12px;">Location</div><div style="font-family: 'Bodoni Moda', serif; font-size: 40px; color: var(--ink);">Remote · UK</div></div>
+            <div><div style="height: 3px; background: var(--accent); margin-bottom: 22px;"></div><div style="font-family: 'Archivo', sans-serif; font-size: 15px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sub); margin-bottom: 12px;">Type</div><div style="font-family: 'Bodoni Moda', serif; font-size: 40px; color: var(--ink);">Full-time</div></div>
+            <div><div style="height: 3px; background: var(--accent); margin-bottom: 22px;"></div><div style="font-family: 'Archivo', sans-serif; font-size: 15px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sub); margin-bottom: 12px;">Team</div><div style="font-family: 'Bodoni Moda', serif; font-size: 40px; color: var(--ink);">Leadership &amp; AI</div></div>
+          </div>
+          <div data-block="milestone" style="display: none; position: absolute; left: 96px; right: 96px; bottom: 130px;">
+            <div style="font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 240px; line-height: 0.8; letter-spacing: -0.02em; color: var(--emph);">1,000<span style="color: var(--gold);">+</span></div>
+            <div style="font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 44px; color: var(--sub); margin-top: 26px;">leaders coached across 40 teams.</div>
+          </div>
+          <div style="position: absolute; right: 96px; bottom: 54px; width: 74px; height: 74px;">
+            <div style="position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--accent); box-shadow: inset 0 0 0 4px var(--bg), inset 0 0 0 5.5px var(--accent); display: flex; align-items: center; justify-content: center; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 26px; color: var(--accent); background: var(--bg);">DA</div>
+            <div style="position: absolute; left: -3px; top: 46px; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px var(--bg);"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+(function () {
+  var palettes = {Blush:    { bg:'#f6e6e0', ghost:'#ecd2ca', ink:'#1c1a19', accent:'#6d1420', gold:'#c1913a', sub:'#6d1420', emph:'#6d1420' },
+    Blush2:   { bg:'#f9ede9', ghost:'#f0d9d1', ink:'#1c1a19', accent:'#6d1420', gold:'#c79b4a', sub:'#8a4a3f', emph:'#6d1420' },
+    Rose:     { bg:'#f4dcd5', ghost:'#e9c6bd', ink:'#26161a', accent:'#7a1f2b', gold:'#bf8f43', sub:'#7a1f2b', emph:'#7a1f2b' },
+    Sand:     { bg:'#f1e6d6', ghost:'#e6d5bf', ink:'#27211d', accent:'#6d1420', gold:'#b98a4f', sub:'#8a5a48', emph:'#6d1420' },
+    Burgundy: { bg:'#5c1626', ghost:'#6e2131', ink:'#f1e6d6', accent:'#c9a267', gold:'#c9a267', sub:'#d8b9a8', emph:'#c9a267' }};
+  var defaults = {'car-1':'Blush','car-2':'Rose','car-3':'Burgundy','car-4':'Rose','car-5':'Blush','post-text':'Blush','post-photo':'Sand','post-quote':'Rose','post-mh':'Burgundy'};
+  function applyTo(id, name) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var c = palettes[name] || palettes.Blush;
+    for (var k in c) el.style.setProperty('--' + k, c[k]);
+  }
+  document.querySelectorAll('select.cw[data-target]').forEach(function (sel) {
+    var d = defaults[sel.dataset.target];
+    if (d) { sel.value = d; applyTo(sel.dataset.target, d); }
+    sel.addEventListener('change', function () { applyTo(sel.dataset.target, sel.value); });
+  });
+  var vSel = document.querySelector('select[data-mh="variant"]');
+  if (vSel) vSel.addEventListener('change', function () {
+    var mh = document.getElementById('post-mh');
+    var h = mh.querySelector('[data-block="hiring"]');
+    var m = mh.querySelector('[data-block="milestone"]');
+    var isHiring = vSel.value === 'Hiring';
+    h.style.display = isHiring ? 'grid' : 'none';
+    m.style.display = isHiring ? 'none' : 'block';
+    var eb = mh.querySelector('div[style*="letter-spacing: 0.3em"]');
+    if (eb) eb.textContent = isHiring ? "We're hiring" : 'Milestone';
+  });
+})();
+</script>
+
+</body>
+</html>
