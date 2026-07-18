@@ -21,7 +21,7 @@ const state = {
   activeZone: null,
 };
 
-const STORAGE_KEY = 'li-studio-edits-v1';
+const STORAGE_KEY = 'li-studio-edits-v2';  // v2: text-field indices changed (nested inline leaves dropped)
 
 /* ---------------- edits store ---------------- */
 
@@ -88,11 +88,19 @@ function anatomize(root) {
       for (const d of el.querySelectorAll('*')) zoneDescendants.add(d);
     }
   }
-  const textLeaves = [];
+  const raw = [];
   for (const el of root.querySelectorAll('*')) {
     if (zoneDescendants.has(el) || mediaZones.includes(el)) continue;
-    if (isTextLeaf(el)) textLeaves.push(el);
+    if (isTextLeaf(el)) raw.push(el);
   }
+  // Drop inline leaves nested inside another leaf (e.g. a headline's trailing
+  // accent-period <span>, the gold "+" inside a big number) — they're edited
+  // as part of their parent, not as separate fields.
+  const set = new Set(raw);
+  const textLeaves = raw.filter(el => {
+    for (let p = el.parentElement; p; p = p.parentElement) if (set.has(p)) return false;
+    return true;
+  });
   return { root, textLeaves, mediaZones };
 }
 
@@ -119,6 +127,40 @@ function setLeafText(el, value) {
     frag.appendChild(document.createTextNode(line));
   });
   el.insertBefore(frag, el.firstChild || null);  // text before any trailing accent span
+}
+
+// Name a text field by its role in the layout, read from the element's own
+// inline styling — so labels stay meaningful (and never go stale) as the copy
+// is edited. Duplicate roles are numbered by the caller.
+function roleFor(el) {
+  const S = p => {
+    const m = (el.getAttribute('style') || '').match(new RegExp(p + '\\s*:\\s*([^;]+)'));
+    return m ? m[1].trim() : '';
+  };
+  const fam = S('font-family');
+  const size = parseFloat(S('font-size')) || 0;
+  const italic = S('font-style') === 'italic';
+  const upper = /uppercase/.test(S('text-transform'));
+  const ls = parseFloat(S('letter-spacing')) || 0;
+  const tok = (S('color').match(/var\(--(\w+)\)/) || [])[1] || '';
+  const serif = /Bodoni/.test(fam);
+  const txt = el.textContent.trim();
+
+  if (tok === 'ghost' || size >= 300) return 'Slide number';
+  if (serif && /^[A-Za-z]{1,3}$/.test(txt) && size <= 60) return 'Monogram';
+  if (el.closest('[data-block="hiring"]')) return (upper ? 'Field label' : serif ? 'Field value' : 'Field value');
+  if (el.closest('[data-block="milestone"]')) return italic ? 'Italic line' : 'Big number';
+  if (/Archivo/.test(fam) && upper) return (ls >= 0.25 || size >= 20) ? 'Eyebrow' : 'Byline';
+  if (serif && italic) return 'Italic line';
+  if (serif && size >= 200) return 'Big number';
+  if (serif && size >= 70) {
+    if (tok === 'gold') return 'Gold line';
+    if (tok === 'emph') return 'Emphasis line';
+    return 'Headline';
+  }
+  if (serif) return 'Name';
+  if (/Archivo/.test(fam)) return 'Detail';
+  return 'Text';
 }
 
 function applyEdits(anatomy, edits) {
@@ -341,14 +383,24 @@ function renderPanel() {
   }
   wrap.appendChild(style);
 
-  // text fields
-  const placeholders = [], samples = [];
+  // text fields, labelled by role (numbered when a role repeats on the board)
+  const fields = [];
   stageAnatomy.textLeaves.forEach((el, i) => {
     const original = leafText(el);
     if (!original) return;
     const current = edits.texts[i] != null ? edits.texts[i] : original;
-    (/^\s*\[[\s\S]*\]\s*$/.test(original) ? placeholders : samples).push({ i, current, original });
+    fields.push({ i, current, original, role: roleFor(el),
+      isPlaceholder: /^\s*\[[\s\S]*\]\s*$/.test(original) });
   });
+  const totals = {};
+  fields.forEach(f => { totals[f.role] = (totals[f.role] || 0) + 1; });
+  const seen = {};
+  fields.forEach(f => {
+    seen[f.role] = (seen[f.role] || 0) + 1;
+    f.label = totals[f.role] > 1 ? f.role + ' ' + seen[f.role] : f.role;
+  });
+  const placeholders = fields.filter(f => f.isPlaceholder);
+  const samples = fields.filter(f => !f.isPlaceholder);
 
   const addSection = (title, list, open) => {
     if (!list.length) return;
@@ -358,8 +410,8 @@ function renderPanel() {
     for (const f of list) {
       const label = document.createElement('label');
       label.className = 'field';
-      const hint = f.original.replace(/\s*\n\s*/g, ' ');
-      label.innerHTML = '<span>' + (hint.length > 60 ? hint.slice(0, 60) + '…' : hint) + '</span>';
+      label.title = f.original.replace(/\s*\n\s*/g, ' ');  // original copy on hover
+      label.innerHTML = '<span>' + f.label + '</span>';
       const ta = document.createElement('textarea');
       ta.rows = Math.min(4, Math.max(1, Math.ceil(f.current.length / 36)));
       ta.value = f.current;
