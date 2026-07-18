@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinkedIn Kit · Studio</title>
+<link rel="stylesheet" href="css/fonts.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: #e7e4e0; color: #1c1a19;
+    font-family: 'Archivo', sans-serif; -webkit-font-smoothing: antialiased;
+    display: flex; flex-direction: column;
+  }
+  header {
+    display: flex; align-items: center; gap: 16px;
+    padding: 14px 22px; background: #1c1a19; color: #f1e6d6; flex: 0 0 auto;
+  }
+  .mark { display: flex; align-items: center; gap: 10px; }
+  .mark .bar { width: 46px; height: 2px; background: #6d1420; }
+  .mark .dot { width: 8px; height: 8px; border-radius: 50%; background: #c1913a; }
+  header h1 { font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 23px; }
+  header .meta { font-family: 'Archivo', sans-serif; font-size: 11px; letter-spacing: .22em; color: #b98a7f; text-transform: uppercase; }
+  header nav { margin-left: auto; display: flex; gap: 14px; align-items: center; }
+  header a { color: #c9a267; font-size: 12px; letter-spacing: .12em; text-decoration: none; }
+  header a:hover { color: #f1e6d6; }
+
+  main { flex: 1; display: flex; min-height: 0; }
+
+  #picker { flex: 0 0 250px; overflow-y: auto; background: #f3efe9; border-right: 1px solid #d8d1c7; padding: 14px 0 40px; }
+  .picker-cat { padding: 18px 18px 8px; display: flex; flex-direction: column; gap: 2px; }
+  .picker-cat span { font-family: 'Archivo', sans-serif; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: #6d1420; font-weight: 600; }
+  .picker-cat em { font-style: normal; font-size: 11.5px; color: #8a7f79; }
+  .picker-item {
+    display: flex; gap: 10px; align-items: baseline; width: 100%;
+    padding: 9px 18px; border: 0; background: none; cursor: pointer; text-align: left;
+    font-family: 'Archivo', sans-serif; font-size: 13px; color: #45403b;
+  }
+  .picker-item:hover { background: #e9e2d8; }
+  .picker-item.active { background: #6d1420; color: #f6e6e0; }
+  .picker-item code { font-family: 'Archivo', sans-serif; font-size: 11px; color: #c1913a; min-width: 22px; font-weight: 600; }
+  .picker-item.active code { color: #e7c07a; }
+  .picker-item span em { font-style: normal; color: #8a7f79; font-size: 11px; }
+
+  #center { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow: hidden; }
+  #topbar { display: flex; align-items: center; gap: 14px; padding: 12px 22px; border-bottom: 1px solid #d8d1c7; flex-wrap: wrap; }
+  #current-name { font-family: 'Archivo', sans-serif; font-size: 12px; letter-spacing: .08em; color: #45403b; }
+  #topbar .spacer { flex: 1; }
+  .btn { font-family: 'Archivo', sans-serif; font-size: 12px; letter-spacing: .08em; font-weight: 600; text-transform: uppercase; padding: 9px 16px; border-radius: 2px; cursor: pointer; border: 1px solid #c8beb1; background: #f3efe9; color: #45403b; }
+  .btn:hover { border-color: #6d1420; color: #6d1420; }
+  .btn.primary { background: #6d1420; border-color: #6d1420; color: #f6e6e0; }
+  .btn.primary:hover { background: #8a1e2c; color: #fff; }
+  #busy { font-family: 'Archivo', sans-serif; font-size: 12px; color: #8a1e2c; }
+
+  #page-tabs { display: flex; gap: 6px; flex-wrap: wrap; padding: 10px 22px 0; }
+  .page-tab { font-family: 'Archivo', sans-serif; font-size: 12px; font-weight: 600; width: 30px; height: 30px; border-radius: 2px; border: 1px solid #d8d1c7; background: #f3efe9; color: #6b625a; cursor: pointer; }
+  .page-tab.active { background: #6d1420; border-color: #6d1420; color: #f6e6e0; }
+
+  #stage-wrap { flex: 1; overflow: auto; display: flex; align-items: flex-start; justify-content: center; padding: 24px; }
+  #stage { flex: 0 0 auto; box-shadow: 0 20px 50px -24px rgba(60,20,25,.5); overflow: hidden; }
+  #empty-hint { margin: auto; max-width: 440px; text-align: center; font-family: 'Bodoni Moda', serif; font-size: 27px; font-style: italic; color: #8a7f79; line-height: 1.3; }
+
+  .li-zone { cursor: pointer; }
+  .li-zone:hover { outline: 6px dashed rgba(109,20,32,.7); outline-offset: -6px; }
+  .li-zone-drag { outline: 6px solid #6d1420; outline-offset: -6px; }
+
+  #panel { flex: 0 0 300px; overflow-y: auto; background: #f3efe9; border-left: 1px solid #d8d1c7; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+  .control-block { border: 1px solid #e2dacd; border-radius: 4px; background: #fbf8f2; padding: 12px; }
+  .ctl-label { font-family: 'Archivo', sans-serif; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #6d1420; font-weight: 600; margin-bottom: 6px; }
+  .ctl-select { width: 100%; font-family: 'Archivo', sans-serif; font-size: 13px; padding: 8px 10px; border: 1px solid #d3cabc; border-radius: 3px; background: #fff; color: #1c1a19; }
+  .ctl-select:focus { outline: none; border-color: #6d1420; }
+  #panel details { border: 1px solid #e2dacd; border-radius: 4px; background: #fbf8f2; }
+  #panel summary { cursor: pointer; padding: 10px 12px; font-family: 'Archivo', sans-serif; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #6d1420; font-weight: 600; }
+  #panel summary em { font-style: normal; color: #b4a795; }
+  .field { display: block; padding: 8px 12px 12px; }
+  .field span { display: block; font-size: 11px; color: #8a7f79; margin-bottom: 5px; font-family: 'Archivo', sans-serif; letter-spacing: .02em; }
+  .field textarea { width: 100%; resize: vertical; border: 1px solid #d3cabc; border-radius: 3px; background: #fff; color: #1c1a19; font-family: 'Archivo', sans-serif; font-size: 13px; line-height: 1.5; padding: 8px 10px; }
+  .field textarea:focus { outline: none; border-color: #6d1420; }
+  .zone-note { font-size: 12.5px; color: #8a1e2c; line-height: 1.55; padding: 2px; }
+  #image-controls { border: 1px solid #e2dacd; border-radius: 4px; background: #fbf8f2; padding: 12px; }
+  .ic-title { font-family: 'Archivo', sans-serif; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #6d1420; font-weight: 600; margin-bottom: 10px; }
+  .ic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .ic-row span { flex: 0 0 76px; font-size: 12px; color: #6b625a; }
+  .ic-row input[type="range"] { flex: 1; accent-color: #6d1420; }
+  .ic-actions { display: flex; gap: 8px; margin-top: 6px; }
+  .ic-actions button { flex: 1; font-family: 'Archivo', sans-serif; font-size: 11px; padding: 7px 0; border: 1px solid #c8beb1; border-radius: 2px; background: #f3efe9; color: #45403b; cursor: pointer; }
+  .ic-actions button:hover { border-color: #6d1420; }
+
+  #export-holder { position: fixed; left: -30000px; top: 0; }
+
+  @media (max-width: 980px) {
+    main { flex-direction: column; overflow: auto; }
+    #picker, #panel { flex: 0 0 auto; max-height: 300px; border: 0; border-bottom: 1px solid #d8d1c7; }
+    #center { overflow: visible; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="mark"><div class="bar"></div><div class="dot"></div></div>
+  <div>
+    <h1>LinkedIn Kit · Studio</h1>
+    <div class="meta">Dragan Andrić · post-ready exports</div>
+  </div>
+  <nav>
+    <span id="lib-count" class="meta"></span>
+    <a href="system.html" target="_blank" rel="noopener">Design system →</a>
+  </nav>
+</header>
+
+<main>
+  <nav id="picker" aria-label="Template picker"></nav>
+
+  <section id="center">
+    <div id="workbench" style="display:none">
+      <div id="topbar">
+        <span id="current-name"></span>
+        <span class="spacer"></span>
+        <span id="busy" style="display:none"></span>
+        <button id="export-single" class="btn primary">Export PNG</button>
+        <button id="export-zip" class="btn" style="display:none">All slides · ZIP</button>
+        <button id="export-pdf" class="btn" style="display:none">All slides · PDF</button>
+      </div>
+      <div id="page-tabs" style="display:none"></div>
+    </div>
+    <div id="stage-wrap">
+      <p id="empty-hint">Choose a template to begin.<br>Every headline is editable · every colour-way adjustable.</p>
+      <div id="stage"></div>
+    </div>
+  </section>
+
+  <aside id="panel">
+    <div id="fields"></div>
+    <div id="image-controls" style="display:none"></div>
+  </aside>
+</main>
+
+<div id="export-holder" aria-hidden="true"></div>
+
+<script src="vendor/html-to-image.js"></script>
+<script src="vendor/jszip.min.js"></script>
+<script src="vendor/jspdf.umd.min.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
